@@ -21,7 +21,7 @@ const guides = [
 export default function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="mx-auto max-w-[1440px] px-5 pt-[100px] lg:px-[30px]">
-      <div className="grid gap-8 lg:grid-cols-[200px_700px_380px] lg:gap-0">
+      <div className="grid gap-8 lg:grid-cols-[200fr_700fr_380fr_100fr] lg:gap-0">
         <Eyebrow>Who we are</Eyebrow>
         <ScrollRevealText id="about-title" className="max-w-[600px] text-title text-ink/80">
           Carion Construction specializes in concrete formwork for high-rise and complex projects across the Lower Mainland.
@@ -66,7 +66,7 @@ export default function AboutSection() {
       </figure>
 
       <Reveal className="mt-[25px] flex justify-center">
-        <Button href="#history">More About Carion</Button>
+        <Button href="/about">More About Carion</Button>
       </Reveal>
 
       <LogoStrip />

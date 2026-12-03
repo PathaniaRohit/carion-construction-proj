@@ -68,7 +68,7 @@ export default function FeatureSlider() {
       className="relative bg-paper lg:h-[calc(800px+240vh)]"
     >
       <div className="mx-auto max-w-[1440px] px-5 py-20 lg:sticky lg:top-[min(0px,calc(100svh-800px))] lg:flex lg:h-[800px] lg:flex-col lg:py-0 lg:pt-[100px] lg:px-[30px]">
-        <div className="grid gap-6 lg:grid-cols-[900px_380px] lg:gap-x-0">
+        <div className="grid gap-6 lg:grid-cols-[900fr_380fr_100fr] lg:gap-x-0">
           <div>
             <Eyebrow>Why Carion</Eyebrow>
             <Reveal as="h2" id="why-title" className="mt-[22px] text-heading text-ink/80">
@@ -127,7 +127,7 @@ export default function FeatureSlider() {
         </div>
 
         <Reveal className="mt-5 hidden justify-center lg:flex">
-          <Button href="#about">Learn More About Carion</Button>
+          <Button href="/about">Learn More About Carion</Button>
         </Reveal>
 
         <div className="relative mt-10 hidden h-[90px] max-w-[400px] lg:block">
@@ -161,7 +161,7 @@ export default function FeatureSlider() {
           ))}
         </ol>
         <div className="mt-14 flex justify-center lg:hidden">
-          <Button href="#about">Learn More About Carion</Button>
+          <Button href="/about">Learn More About Carion</Button>
         </div>
       </div>
     </section>

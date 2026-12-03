@@ -39,12 +39,12 @@ export default function ServiceGrid() {
           </Reveal>
         </div>
         <Reveal delay={0.2} className="lg:pt-2.5">
-          <Button href="#projects" tone="light">
+          <Button href="/projects" tone="light">
             Explore Our Work
           </Button>
         </Reveal>
 
-        <ul className="grid gap-y-6 md:grid-cols-3 md:gap-x-[5px] lg:col-span-3 lg:mt-[59px] lg:-ml-[5px] lg:w-[1195px]">
+        <ul className="grid gap-y-6 md:grid-cols-3 md:gap-x-[5px] lg:col-span-3 lg:mt-[59px] lg:-ml-[5px] lg:w-[86.6%]">
           {services.map((service, i) => (
             <Reveal
               as="li"

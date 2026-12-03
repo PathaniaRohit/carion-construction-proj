@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
+import GridLines from "@/components/ui/GridLines";
 import Reveal from "@/components/ui/Reveal";
 import type { Project } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
@@ -31,16 +32,9 @@ export default function ProjectGrid({ projects }: Props) {
       aria-labelledby="projects-title"
       className="relative mx-auto max-w-[1440px] px-5 pt-[100px] pb-[100px] lg:px-[25px]"
     >
-      <div
-        aria-hidden
-        className="absolute top-[210px] right-[14.58%] left-[15.97%] bottom-[140px] hidden justify-between mask-[linear-gradient(transparent,#000_8%,#000_92%,transparent)] lg:flex"
-      >
-        {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} className="w-px bg-ink/10" />
-        ))}
-      </div>
+      <GridLines className="top-[210px] right-[14.58%] bottom-[140px] left-[15.97%]" />
 
-      <header className="relative grid gap-6 lg:grid-cols-[900px_380px] lg:gap-x-0 lg:px-[5px]">
+      <header className="relative grid gap-6 lg:grid-cols-[900fr_380fr_100fr] lg:gap-x-0 lg:px-[5px]">
         <div>
           <Eyebrow>Featured projects</Eyebrow>
           <Reveal as="h2" id="projects-title" className="mt-[22px] text-heading text-ink/80">
@@ -75,7 +69,7 @@ export default function ProjectGrid({ projects }: Props) {
       </div>
 
       <Reveal className="mt-20 flex justify-center lg:mt-[100px]">
-        <Button href="#projects">View all projects</Button>
+        <Button href="/projects">View all projects</Button>
       </Reveal>
 
       <QuickView project={active} onClose={close} />

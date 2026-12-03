@@ -8,6 +8,8 @@ import {
   useScroll,
 } from "framer-motion";
 import { useLenis } from "lenis/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Brand";
 import Button from "@/components/ui/Button";
 import { ease } from "@/components/ui/Reveal";
@@ -18,32 +20,43 @@ export default function Header() {
   const lenis = useLenis();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const light = solid && !open;
+  // Pages without a dark hero start with ink text
+  const ink = light || (pathname === "/projects" && !open);
 
   useMotionValueEvent(scrollY, "change", (y) => setSolid(y > 120));
 
   useEffect(() => {
-    if (open) lenis?.stop();
-    else lenis?.start();
+    if (!open) return void lenis?.start();
+    lenis?.stop();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, lenis]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-5 pt-2.5 text-paper/80 lg:px-[30px]">
+    <header
+      // Links close menu, resume scroll
+      onClick={(e) => {
+        if (!(e.target as Element).closest("a")) return;
+        lenis?.start();
+        setOpen(false);
+      }}
+      className="fixed inset-x-0 top-0 z-40 px-5 pt-2.5 text-paper/80 lg:px-[30px]">
       <nav
         aria-label="Primary"
-        className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-[background-color,color,padding,box-shadow] duration-500 ${
-          light
-            ? "bg-paper px-[25px] text-ink shadow-[0_12px_32px_-12px_rgb(0_15_20/0.25)]"
-            : ""
-        }`}
+        className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-[background-color,color,padding,box-shadow] duration-500 ease-out-expo ${
+          light ? "bg-paper px-[25px] shadow-[0_12px_32px_-12px_rgb(0_15_20/0.25)]" : ""
+        } ${ink ? "text-ink" : ""}`}
       >
-        <a
-          href="#top"
+        <Link
+          href="/"
           aria-label="Carion Construction — home"
           className="transition-opacity hover:opacity-70"
         >
           <Logo className="h-[30px] w-[106px]" />
-        </a>
+        </Link>
 
         <ul
           className={`absolute left-1/2 hidden -translate-x-1/2 gap-10 text-body uppercase transition-[opacity,visibility] duration-500 lg:flex ${
@@ -52,40 +65,52 @@ export default function Header() {
         >
           {nav.map((item) => (
             <li key={item.label}>
-              <a
+              <Link
                 href={item.href}
-                className="relative block py-1 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-out-expo hover:text-paper hover:after:origin-left hover:after:scale-x-100"
+                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                className={`relative block py-1 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-out-expo hover:after:origin-left hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 ${
+                  ink ? "" : "hover:text-paper"
+                }`}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         <Button
-          href="#contact"
-          tone={light ? "outlineInk" : "outline"}
+          href="/contact#contact-form"
+          tone={ink ? "outlineInk" : "outline"}
           className="ml-auto max-lg:hidden"
         >
           Start a Project
         </Button>
 
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className={`flex h-10 items-center gap-2 px-4 text-body uppercase transition-colors duration-500 lg:ml-1.5 ${
-            light ? "bg-ink text-paper" : "border border-paper/80"
-          } ${solid ? "" : "lg:hidden"}`}
+        {/* Desktop: Menu slides in by animating its column width instead of popping via display */}
+        <div
+          className={`grid transition-[grid-template-columns,margin,visibility] duration-500 ease-out-expo ${
+            solid ? "grid-cols-[1fr] lg:ml-1.5" : "grid-cols-[1fr] lg:invisible lg:grid-cols-[0fr]"
+          }`}
         >
-          {!light && (
-            <span
-              className={`size-2 rounded-full bg-current transition-transform ${open ? "scale-150" : ""}`}
-            />
-          )}
-          {open ? "Close" : "Menu"}
-        </button>
+          <div className="overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className={`flex h-10 items-center gap-2 border px-4 text-body whitespace-nowrap uppercase transition-colors duration-500 ${
+                light ? "border-ink bg-ink text-paper" : ink ? "border-ink" : "border-paper/80"
+              }`}
+            >
+              <span
+                className={`size-2 rounded-full bg-current transition-[width,margin,scale] duration-500 ease-out-expo ${
+                  light ? "-mr-2 w-0 scale-0" : open ? "scale-150" : ""
+                }`}
+              />
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -116,18 +141,19 @@ export default function Header() {
                         ease,
                       }}
                     >
-                      <a
+                      <Link
                         href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="text-display text-paper italic"
+                        aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                        className="group inline-flex items-center gap-5 text-display text-paper/40 italic transition-colors duration-500 hover:text-paper aria-[current=page]:text-paper"
                       >
                         {item.label}
-                      </a>
+                        <span className="size-3 scale-0 rounded-full bg-paper transition-transform duration-500 ease-out-expo group-aria-[current=page]:scale-100" />
+                      </Link>
                     </motion.li>
                   ))}
                 </ul>
                 <Button
-                  href="#contact"
+                  href="/contact#contact-form"
                   tone="light"
                   className="mt-10 self-start"
                 >

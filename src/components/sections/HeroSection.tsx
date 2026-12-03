@@ -79,7 +79,7 @@ export default function HeroSection() {
 
       <motion.ul
         style={{ y: contentY }}
-        className="absolute inset-x-5 top-1/2 flex -translate-y-1/2 flex-wrap justify-between gap-x-6 gap-y-2 text-body uppercase lg:inset-x-[30px] lg:flex-nowrap"
+        className="absolute inset-x-5 top-1/2 flex -translate-y-1/2 flex-wrap justify-between gap-x-6 gap-y-2 text-body uppercase lg:inset-x-[max(30px,calc((100%_-_1440px)/2_+_30px))] lg:flex-nowrap"
       >
         <motion.li {...rise(0.5)} className="italic">
           Featured
@@ -98,7 +98,7 @@ export default function HeroSection() {
         ))}
       </motion.ul>
 
-      <div className="absolute right-[15px] bottom-[30px] left-[15px] sm:left-auto sm:w-[390px] lg:right-[25px]">
+      <div className="absolute right-[15px] bottom-[30px] left-[15px] sm:left-auto sm:w-[390px] lg:right-[max(25px,calc((100%_-_1440px)/2_+_25px))]">
         <motion.h1 {...rise(0.9)} className="px-[5px] text-label font-semibold text-paper uppercase">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={slide.title} {...fade} className="block">

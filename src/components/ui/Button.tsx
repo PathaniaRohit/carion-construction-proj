@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 type Props = {
-  href: string;
+  /** Omit for a submit button */
+  href?: string;
   children: React.ReactNode;
   tone?: "dark" | "light" | "outline" | "outlineInk";
   className?: string;
@@ -15,11 +16,11 @@ const tones = {
 };
 
 export default function Button({ href, children, tone = "dark", className = "" }: Props) {
-  const Tag = href.startsWith("/") ? Link : "a";
+  const Tag = !href ? "button" : href.startsWith("/") ? Link : "a";
 
   return (
     <Tag
-      href={href}
+      href={href!}
       className={`group inline-flex h-10 items-center gap-2.5 px-5 text-body whitespace-nowrap uppercase transition-[background-color,color,box-shadow,translate] duration-500 ease-out-expo hover:-translate-y-0.5 ${tones[tone]} ${className}`}
     >
       <span className="size-2 rounded-full bg-current transition-transform duration-500 ease-out-expo group-hover:scale-[1.6]" />
