@@ -40,6 +40,7 @@ export default async function ProjectPage({
       <PageHero
         title={project.title}
         image={project.hero}
+        mobileImage={project.heroMobile}
         alt={project.name}
         meta={[
           `${count(index + 1)} / ${total}`,

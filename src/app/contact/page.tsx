@@ -40,7 +40,8 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Get In Touch?"
-        image="/images/contact/Contact1.jpg"
+        image="/images/contact/contact-us.webp"
+        mobileImage="/images/contact/contact-us.webp"
         alt="Curved concrete stair in a gallery hall"
       />
       <IntroSection

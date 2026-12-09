@@ -19,13 +19,19 @@ export default function Header() {
   const { scrollY } = useScroll();
   const lenis = useLenis();
   const [solid, setSolid] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const light = solid && !open;
   // Pages without a dark hero start with ink text
   const ink = light || (pathname === "/projects" && !open);
 
-  useMotionValueEvent(scrollY, "change", (y) => setSolid(y > 120));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setSolid(y > 120);
+    // Slide away once the footer fills the lower half
+    const footer = document.querySelector("footer");
+    setAtFooter(!!footer && footer.getBoundingClientRect().top < innerHeight / 2);
+  });
 
   useEffect(() => {
     if (!open) return void lenis?.start();
@@ -43,7 +49,10 @@ export default function Header() {
         lenis?.start();
         setOpen(false);
       }}
-      className="fixed inset-x-0 top-0 z-40 px-5 pt-2.5 text-paper/80 lg:px-[30px]">
+      className={`fixed inset-x-0 top-0 z-40 px-5 pt-2.5 text-paper/80 transition-transform duration-700 ease-out-expo lg:px-[30px] ${
+        atFooter && !open ? "-translate-y-full" : ""
+      }`}
+    >
       <nav
         aria-label="Primary"
         className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-[background-color,color,padding,box-shadow] duration-500 ease-out-expo ${
@@ -81,7 +90,8 @@ export default function Header() {
         <Button
           href="/contact#contact-form"
           tone={ink ? "outlineInk" : "outline"}
-          className="ml-auto max-lg:hidden"
+          // Overlay has its own CTA
+          className={`ml-auto max-lg:hidden ${open ? "invisible" : ""}`}
         >
           Start a Project
         </Button>
@@ -98,13 +108,13 @@ export default function Header() {
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className={`flex h-10 items-center gap-2 border px-4 text-body whitespace-nowrap uppercase transition-colors duration-500 ${
-                light ? "border-ink bg-ink text-paper" : ink ? "border-ink" : "border-paper/80"
-              }`}
+              className={`flex h-10 items-center gap-2 border text-body whitespace-nowrap uppercase transition-colors duration-500 ${
+                light ? "border-ink bg-ink text-paper" : ink ? "border-ink" : "border-paper text-paper"
+              } ${open ? "px-5" : "px-4"}`}
             >
               <span
                 className={`size-2 rounded-full bg-current transition-[width,margin,scale] duration-500 ease-out-expo ${
-                  light ? "-mr-2 w-0 scale-0" : open ? "scale-150" : ""
+                  light || open ? "-mr-2 w-0 scale-0" : ""
                 }`}
               />
               {open ? "Close" : "Menu"}
@@ -128,8 +138,8 @@ export default function Header() {
               data-lenis-prevent
               className="absolute inset-x-0 top-[100px] bottom-0 overflow-y-auto overscroll-contain px-5 lg:px-[30px]"
             >
-              <div className="mx-auto flex min-h-full max-w-[1380px] flex-col justify-end pt-[30px] pb-10">
-                <ul className="space-y-2">
+              <div className="mx-auto flex min-h-full max-w-[1380px] flex-col pt-[30px] pb-10">
+                <ul className="my-auto space-y-2">
                   {nav.map((item, i) => (
                     <motion.li
                       key={item.label}

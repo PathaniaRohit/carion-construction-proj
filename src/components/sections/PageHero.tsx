@@ -5,14 +5,15 @@ import Reveal from "@/components/ui/Reveal";
 type Props = {
   title: string;
   image: string;
+  mobileImage?: string;
   alt: string;
   meta?: string[];
 };
 
-export default function PageHero({ title, image, alt, meta }: Props) {
+export default function PageHero({ title, image, mobileImage, alt, meta }: Props) {
   return (
-    <section className="relative h-svh min-h-[640px] overflow-hidden bg-ink text-paper/80">
-      <ParallaxImage src={image} alt={alt} strength={8} priority />
+    <section className="relative h-svh min-h-[600px] overflow-hidden bg-ink text-paper/80">
+      <ParallaxImage src={image} mobileSrc={mobileImage} alt={alt} strength={8} priority />
       <div className="absolute inset-0 bg-black/40" />
 
       {meta && (
@@ -38,6 +39,9 @@ export default function PageHero({ title, image, alt, meta }: Props) {
         as="h1"
         delay={0.2}
         y={40}
+        // Always above the fold: play on load, not on scroll (one-line mobile titles never fired)
+        whileInView={undefined}
+        animate={{ opacity: 1, y: 0 }}
         className="absolute bottom-[50px] left-5 max-w-[710px] pr-5 text-hero whitespace-pre-line text-paper lg:left-[max(30px,calc((100%_-_1440px)/2_+_30px))]"
       >
         {title}

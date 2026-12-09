@@ -25,7 +25,8 @@ export default function CareersPage() {
     <>
       <PageHero
         title="Work With Us"
-        image="/images/careers/Careers1.jpg"
+        image="/images/careers/careers-banner.webp"
+        mobileImage="/images/careers/careers-banner.webp"
         alt="Woman working on a laptop in a bright office"
       />
       <CultureSlider />

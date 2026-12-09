@@ -1,5 +1,4 @@
 import Eyebrow from "@/components/ui/Eyebrow";
-import GridLines from "@/components/ui/GridLines";
 import Reveal from "@/components/ui/Reveal";
 
 // Staggered across the 1440 grid on desktop
@@ -26,10 +25,32 @@ const steps = [
   },
 ];
 
+// Grid x, drop and overhang in design px; the right four run on into Featured
+const lines = [
+  { left: "15.97%", top: 0, bottom: -39 },
+  { left: "29.86%", top: 0, bottom: -68 },
+  { left: "43.75%", top: 0, bottom: 0, through: true },
+  { left: "57.64%", top: 0, bottom: 0, through: true },
+  { left: "71.53%", top: 79, bottom: 0, through: true },
+  { left: "85.42%", top: 108, bottom: 0, through: true },
+];
+
 export default function ApproachGrid() {
   return (
     <section aria-labelledby="approach-title" className="relative mx-auto max-w-[1440px] px-5 pt-[150px] lg:h-[700px] lg:px-[30px]">
-      <GridLines className="top-[150px] right-[14.58%] bottom-0 left-[15.97%]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[150px] bottom-0 hidden lg:block">
+        {lines.map((line) => (
+          <span
+            key={line.left}
+            style={{ left: line.left, top: line.top, bottom: line.bottom }}
+            className={`absolute w-px bg-ink/10 ${
+              line.through
+                ? "mask-[linear-gradient(transparent,#000_8%)]"
+                : "mask-[linear-gradient(transparent,#000_8%,#000_92%,transparent)]"
+            }`}
+          />
+        ))}
+      </div>
       <Eyebrow as="h2" id="approach-title">
         Our approach
       </Eyebrow>

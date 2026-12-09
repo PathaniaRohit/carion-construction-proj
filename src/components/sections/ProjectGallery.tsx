@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import CropMarks from "@/components/ui/CropMarks";
-import CursorLabel from "@/components/ui/CursorLabel";
 import FactList from "@/components/ui/FactList";
 import GridLines from "@/components/ui/GridLines";
 import Reveal from "@/components/ui/Reveal";
@@ -12,6 +11,8 @@ import Lightbox from "./Lightbox";
 
 const CANVAS = 1440;
 const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+// Lines under the facts table start lower, left to right (design px)
+const SLOPE = [0, 0, 0, 134, 196, 268];
 
 type Props = {
   project: ProjectDetail;
@@ -28,9 +29,9 @@ export default function ProjectGallery({ project }: Props) {
         style={{ "--ratio": `${CANVAS} / ${height}` } as React.CSSProperties}
         className="relative grid gap-12 lg:block lg:aspect-(--ratio)"
       >
-        <GridLines className="inset-y-0 right-[14.58%] left-[15.97%]" />
+        <GridLines starts={SLOPE} className="inset-y-0 right-[14.58%] left-[15.97%]" />
 
-        <Reveal className="bg-paper lg:absolute lg:top-0 lg:left-[57.64%] lg:w-[40.28%] lg:pb-2.5">
+        <Reveal className="lg:absolute lg:top-0 lg:left-[57.64%] lg:w-[40.28%]">
           <FactList facts={project.facts} />
         </Reveal>
 
@@ -57,7 +58,7 @@ export default function ProjectGallery({ project }: Props) {
                 type="button"
                 onClick={() => setActive(i)}
                 aria-label={`View image ${i + 1}`}
-                className="group absolute inset-0 block pointer-fine:cursor-none"
+                className="group absolute inset-0 block cursor-zoom-in"
               >
                 <RevealImage
                   src={image.src}
@@ -66,7 +67,6 @@ export default function ProjectGallery({ project }: Props) {
                   className="h-full"
                   imageClassName="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
                 />
-                <CursorLabel>(View image)</CursorLabel>
               </button>
             </figure>
           );

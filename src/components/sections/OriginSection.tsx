@@ -8,7 +8,7 @@ const sideLabel = "absolute top-1/2 hidden w-[230px] -translate-y-1/2 text-cente
 
 export default function OriginSection() {
   return (
-    <section aria-labelledby="origin-title" className="mx-auto max-w-[1440px] overflow-hidden px-5 pt-[150px] lg:px-[30px]">
+    <section aria-labelledby="origin-title" className="mx-auto max-w-[1440px] overflow-x-clip px-5 pt-[150px] lg:px-[30px]">
       <Eyebrow>Our history</Eyebrow>
       <Reveal as="h2" id="origin-title" className="mt-[22px] text-title text-ink/80">
         Before there was Carion

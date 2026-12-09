@@ -3,7 +3,7 @@ import Link from "next/link";
 import Clock from "@/components/ui/Clock";
 import Cross from "@/components/ui/Cross";
 import Reveal from "@/components/ui/Reveal";
-import { contact, footerNav, social } from "@/data/site";
+import { contact, nav, social } from "@/data/site";
 
 const link = "inline-block transition-[color,translate] duration-300 hover:translate-x-1 hover:text-paper";
 
@@ -52,7 +52,7 @@ export default function Footer() {
           <Reveal as="nav" aria-labelledby="footer-nav" delay={0.08}>
             <h3 id="footer-nav" className="text-lead">Navigation</h3>
             <ul className="mt-2.5 space-y-[5px] text-body text-paper/80">
-              {footerNav.map((item) => (
+              {nav.map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className={link}>
                     {item.label}

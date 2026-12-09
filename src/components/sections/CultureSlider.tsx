@@ -69,7 +69,7 @@ export default function CultureSlider() {
   return (
     <section
       aria-labelledby="culture-title"
-      className="overflow-hidden pt-[100px]"
+      className="overflow-x-clip pt-[100px]"
     >
       <div className="mx-auto grid max-w-[1440px] gap-8 px-5 lg:grid-cols-[200fr_700fr_480fr] lg:items-center lg:gap-0 lg:px-[30px]">
         <Eyebrow className="lg:self-start lg:pt-[9px]">Our Culture</Eyebrow>

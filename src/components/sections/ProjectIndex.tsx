@@ -3,7 +3,12 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import CropMarks from "@/components/ui/CropMarks";
 import Eyebrow from "@/components/ui/Eyebrow";
 import GridLines from "@/components/ui/GridLines";
@@ -17,7 +22,11 @@ const reveal = { clipPath: ["inset(100% 0 0 0)", "inset(0% 0 0 0)"] };
 
 const swap = {
   initial: { y: "35%", opacity: 0 },
-  animate: { y: "0%", opacity: 1, transition: { duration: 0.9, delay: 0.1, ease } },
+  animate: {
+    y: "0%",
+    opacity: 1,
+    transition: { duration: 0.9, delay: 0.1, ease },
+  },
   // Quick exit so the outgoing number is gone before the next one is solid (no double-exposure).
   exit: { y: "-35%", opacity: 0, transition: { duration: 0.35, ease } },
 };
@@ -25,6 +34,31 @@ const swap = {
 type Props = {
   projects: ProjectDetail[];
 };
+
+// Names dim near the viewport edges (bottom hints at more, top clears the header); the selected one stays solid
+function EdgeFade({
+  active,
+  children,
+}: {
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLLIElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start start"],
+  });
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.3, 0.8, 0.92],
+    [0.35, 1, 1, 0],
+  );
+  return (
+    <motion.li ref={ref} style={{ opacity: active ? 1 : opacity }}>
+      {children}
+    </motion.li>
+  );
+}
 
 export default function ProjectIndex({ projects }: Props) {
   const [active, setActive] = useState(0);
@@ -52,6 +86,27 @@ export default function ProjectIndex({ projects }: Props) {
     ["Year", `(${project.year})`],
   ];
 
+  const counter = (tone: string) => (
+    <span
+      className={`absolute -right-[70px] -bottom-[62px] flex items-end ${tone} italic`}
+    >
+      <span className="relative h-[200px] w-[230px] text-right text-[200px] leading-none tracking-[-0.05em]">
+        <AnimatePresence initial={false}>
+          <motion.span
+            key={project.slug}
+            {...swap}
+            className="absolute inset-0"
+          >
+            {count(active + 1)}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <span className="mb-2 ml-1 text-lead not-italic">
+        / {count(projects.length)}
+      </span>
+    </span>
+  );
+
   return (
     <section
       aria-labelledby="projects-title"
@@ -62,15 +117,16 @@ export default function ProjectIndex({ projects }: Props) {
         className="top-[120px] right-[28.47%] bottom-[60px] left-[29.86%]"
       />
 
-      <div className="relative grid gap-10 lg:grid-cols-[405fr_590fr_305fr]">
+      {/* No column gap: the image crop marks land on the 2nd and 5th grid lines */}
+      <div className="relative grid gap-10 lg:grid-cols-[405fr_590fr_385fr] lg:gap-0">
         <nav aria-label="Project list">
           <h1 id="projects-title" className="sr-only">
             Carion projects
           </h1>
           <Eyebrow>Projects</Eyebrow>
-          <ol className="mt-[54px] lg:mask-[linear-gradient(#000_55%,rgb(0_0_0/0.45))]">
+          <ol className="mt-[54px]">
             {projects.map((item, i) => (
-              <li key={item.slug}>
+              <EdgeFade key={item.slug} active={i === active}>
                 <Link
                   href={`/projects/${item.slug}`}
                   onPointerEnter={() => activate(i)}
@@ -98,7 +154,7 @@ export default function ProjectIndex({ projects }: Props) {
                   </span>
                   {item.name}
                 </Link>
-              </li>
+              </EdgeFade>
             ))}
           </ol>
         </nav>
@@ -107,9 +163,11 @@ export default function ProjectIndex({ projects }: Props) {
           href={`/projects/${project.slug}`}
           tabIndex={-1}
           aria-hidden
-          className="relative mt-[72px] hidden aspect-[590/400] self-start lg:block"
+          className="relative mt-[72px] hidden aspect-[590/400] self-start lg:sticky lg:top-[130px] lg:block"
         >
           <CropMarks />
+          {/* Sticky isolates blending, so the overhang gets a plain ink copy under the photo */}
+          {counter("text-ink")}
           <span className="absolute inset-0 isolate overflow-hidden">
             {/* All images stay mounted and decoded; hovering only re-stacks and wipes the new one in on top. */}
             {projects.map((item, i) => (
@@ -138,27 +196,11 @@ export default function ProjectIndex({ projects }: Props) {
                 />
               </motion.span>
             ))}
-          </span>
-
-          <span className="absolute -right-[70px] -bottom-[62px] flex items-end text-paper italic mix-blend-difference">
-            <span className="relative h-[200px] w-[230px] text-right text-[200px] leading-none tracking-[-0.05em]">
-              <AnimatePresence initial={false}>
-                <motion.span
-                  key={project.slug}
-                  {...swap}
-                  className="absolute inset-0"
-                >
-                  {count(active + 1)}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <span className="mb-2 ml-1 text-lead not-italic">
-              / {count(projects.length)}
-            </span>
+            {counter("z-50 text-paper mix-blend-difference")}
           </span>
         </Link>
 
-        <dl className="hidden space-y-[18px] self-start text-label font-semibold uppercase lg:mt-[198px] lg:block lg:pl-[43%]">
+        <dl className="hidden space-y-[18px] self-start text-label font-semibold uppercase lg:sticky lg:top-[276px] lg:mt-[198px] lg:block lg:pl-[54.8%]">
           {facts.map(([label, value]) => (
             <div key={label}>
               <dt className="text-stone">{label}</dt>

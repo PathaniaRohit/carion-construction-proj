@@ -79,9 +79,10 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
           className="fixed inset-0 z-50 bg-ink text-paper"
         >
           {/* Top bar mirrors the site header */}
-          <div className="absolute inset-x-0 top-0 z-20 mx-auto flex h-[90px] max-w-[1440px] items-center justify-between px-5 pt-2.5 lg:px-[30px]">
-            <p className="text-body text-paper/60 uppercase">{title}</p>
-            <p aria-live="polite" className="font-mono text-body tabular-nums">
+          <div className="absolute inset-x-0 top-0 z-20 mx-auto flex h-[90px] max-w-[1440px] items-center justify-between gap-5 px-5 pt-2.5 lg:px-[30px]">
+            {/* Long names truncate so the counter and Close keep their size */}
+            <p className="min-w-0 truncate text-body text-paper/60 uppercase max-md:flex-1">{title}</p>
+            <p aria-live="polite" className="shrink-0 font-mono text-body whitespace-nowrap tabular-nums">
               {pad(index + 1)}
               <span className="text-paper/40"> / {pad(images.length)}</span>
             </p>
@@ -89,9 +90,8 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="group flex h-10 items-center gap-2 border border-paper/80 px-4 text-body text-paper/80 uppercase transition-colors duration-500 hover:bg-paper hover:text-ink"
+              className="flex h-10 shrink-0 items-center border border-paper px-5 text-body text-paper uppercase transition-colors duration-500 hover:bg-paper hover:text-ink"
             >
-              <span className="size-2 rounded-full bg-current transition-transform duration-500 ease-out-expo group-hover:scale-150" />
               Close
             </button>
           </div>

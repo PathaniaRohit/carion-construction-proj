@@ -10,13 +10,13 @@ export type GalleryImage = {
 export type ProjectDetail = {
   slug: string;
   name: string;
-  /** Hero title, line breaks as in the design */
   title: string;
   type: string;
   district: string;
   city: string;
   year: string;
   hero: string;
+  heroMobile?: string;
   overview: string;
   facts: [label: string, value: string][];
   galleryHeight: number;
@@ -35,6 +35,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2020",
     hero: `${dir}/Vancouver_House1.jpg`,
+    heroMobile: `${dir}/Vancouver_House1.jpg`,
     overview:
       "At the north end of the Granville Bridge, Vancouver House widens as it rises. The floor plates start as triangles and grow into rectangles higher up the tower. Carion helped plan crane selection and site logistics before taking on the concrete formwork. The structure went from raft slab to roof in 27 months.",
     facts: [
@@ -69,6 +70,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2025",
     hero: `${dir}/The_Butterfly1.jpg`,
+    heroMobile: `${dir}/The_Butterfly1.jpg`,
     overview:
       "The Butterfly rises beside First Baptist Church on Burrard Street. Open-air breezeways break up the residential tower, part of a wider development that includes the heritage church. Carion provided concrete formwork on the project. Its construction records trace the early work from the first crane going up in February 2020 to footing excavation that spring.",
     facts: [
@@ -100,6 +102,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2022",
     hero: `${dir}/Blood_Alley1.jpg`,
+    heroMobile: `${dir}/Blood_Alley1.jpg`,
     overview:
       "On West Cordova in Gastown, new housing rises behind the retained fronts of the Stanley and New Fountain hotels. The development brings social housing, market rentals and street-level businesses together on one site. Carion provided the concrete formwork for the development, where the residential buildings share an underground parkade.",
     facts: [
@@ -134,6 +137,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2020",
     hero: `${dir}/Viridian1.jpg`,
+    heroMobile: `${dir}/Viridian1.jpg`,
     overview:
       "At West 14th and Burrard, Viridian adds 118 rental homes to South Granville. Carion’s work was the formwork for a cast-in-place concrete building with four levels of parking below grade. Next door, an existing rental building stayed occupied throughout construction, so the project team had to plan around a neighbour that remained in use.",
     facts: [
@@ -167,6 +171,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2020",
     hero: `${dir}/5050_Joyce1.jpg`,
+    heroMobile: `${dir}/5050_Joyce1.jpg`,
     overview:
       "Next to Joyce-Collingwood Station, 5050 Joyce takes inspiration from Still Creek, with balcony outlines that shift as the tower rises. For Carion, that meant there were few typical floors to work with. The crew had to adjust the formwork to match the changing floor plates instead of reusing a standard layout throughout the tower.",
     facts: [
@@ -198,6 +203,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2021",
     hero: `${dir}/8X_on_the_Park1.jpg`,
+    heroMobile: `${dir}/8X_on_the_Park1.jpg`,
     overview:
       "On Richards Street in Yaletown, 8X on the Park shifts shape in eight-storey bands. An X-patterned shading system marks its Richards Street face. Carion provided concrete formwork for the project, which brings condominiums, rental homes and commercial space together above a nine-level parkade.",
     facts: [
@@ -232,6 +238,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2019",
     hero: `${dir}/1770_Pendrell1.jpg`,
+    heroMobile: `${dir}/1770_Pendrell1.jpg`,
     overview:
       "A short walk from English Bay, 1770 Pendrell adds 173 rental homes to Vancouver’s West End, including below-market homes. A low amenity pavilion sits alongside the tower, with three levels of parking below ground. Carion’s contribution was the concrete formwork for the development.",
     facts: [
@@ -266,6 +273,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Delta",
     year: "2017",
     hero: `${dir}/Delta_Rise1.jpg`,
+    heroMobile: `${dir}/Delta_Rise1.jpg`,
     overview:
       "Delta Rise stands at 80th Avenue in North Delta. Broad balconies give the residential tower much of its profile and extend the living space outdoors. Carion handled the concrete formwork for the 317-home building, bringing a high-rise concrete structure to a stretch of the 120th Street corridor where buildings are generally lower.",
     facts: [
@@ -297,6 +305,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Richmond",
     year: "2018",
     hero: `${dir}/The_Grand_at_Lansdowne1.jpg`,
+    heroMobile: `${dir}/The_Grand_at_Lansdowne1.jpg`,
     overview:
       "The Grand is a concrete residential tower in Richmond’s Brighouse neighbourhood, near Lansdowne. Carion provided formwork for the 15-storey building. Along with the homes, the tower incorporates above-grade parking and shared outdoor space, including a rooftop garden.",
     facts: [
@@ -363,6 +372,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Richmond",
     year: "2017",
     hero: `${dir}/One_River_Park_Place1.jpg`,
+    heroMobile: `${dir}/One_River_Park_Place1.jpg`,
     overview:
       "One River Park Place was the first phase of Intracorp’s River Park Place community near the Richmond Olympic Oval. A 15-storey tower and adjoining townhomes bring two scales of housing to the block, alongside commercial space. Carion provided the concrete formwork for this first phase.",
     facts: [
@@ -416,6 +426,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Burnaby",
     year: "2016",
     hero: `${dir}/Altitude_Towers1.jpg`,
+    heroMobile: `${dir}/Altitude_Towers1.jpg`,
     overview:
       "On a steep north-facing slope at SFU’s UniverCity, Altitude pairs two concrete residential towers. Carion provided formwork on the development. The job was phased: the east tower and parkade came first, and construction on the west tower continued while residents were already using parts of the site.",
     facts: [
@@ -444,6 +455,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Richmond",
     year: "2016",
     hero: `${dir}/Mandarin_Residences1.jpg`,
+    heroMobile: `${dir}/Mandarin_Residences1.jpg`,
     overview:
       "Beside Richmond-Brighouse Station, Mandarin Residences brings two residential towers and street-level retail to No. 3 Road. The Canada Line guideway ran along the west side of the site, with existing buildings to the north and south. Carion’s formwork crews worked with access from the east lane.",
     facts: [
@@ -511,6 +523,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2014",
     hero: `${dir}/Neelu_Bachra_Centre1.jpg`,
+    heroMobile: `${dir}/Neelu_Bachra_Centre1.jpg`,
     overview:
       "At Broadway Central, the Neelu Bachra Centre puts offices above street-level retail. Carion’s formwork had to account for a gently curved glass frontage, but the tighter constraint was access. With the rear lane kept open and overhead lines limiting the crane swing, the crew used concrete buckets sized to pass between the lines.",
     facts: [
@@ -572,6 +585,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2014",
     hero: `${dir}/Audi_Downtown_Vancouver1.jpg`,
+    heroMobile: `${dir}/Audi_Downtown_Vancouver1.jpg`,
     overview:
       "At 1820 Burrard Street, Audi Downtown Vancouver stacks its showrooms on a city lot. The concrete walls slope and curve, and some columns change angle between floors. Carion positioned steel connections in the formwork before the concrete was poured. When the custom beams arrived, they fit without being modified on site.",
     facts: [
@@ -648,6 +662,7 @@ export const projectDetails: ProjectDetail[] = [
     city: "Vancouver",
     year: "2014",
     hero: `${dir}/Cambie_Plus_Seven1.jpg`,
+    heroMobile: `${dir}/Cambie_Plus_Seven1.jpg`,
     overview:
       "Cambie+7 sits on West 7th Avenue near Vancouver’s Cambie corridor. The ten-storey concrete building includes apartments and townhomes, with two levels of parking below ground. It was Carion’s first project. The team finished its formwork in 2013, a year before the building was completed.",
     facts: [

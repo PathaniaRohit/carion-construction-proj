@@ -22,9 +22,15 @@ const facts: [string, string][] = [
   ["Recognition", "2019 VRCA Silver Award · Vancouver House"],
 ];
 
-const featured = ["vancouver-house", "the-butterfly", "blood-alley"].map(
-  (slug) => projectDetails.find((p) => p.slug === slug)!,
-);
+// All 15 in list order; richer caption data where the index has it
+const featured = projectDetails.map((detail) => {
+  const listed = projects.find((p) => p.slug === detail.slug);
+  return {
+    ...detail,
+    category: listed?.category ?? detail.type,
+    year: listed?.year ?? detail.year,
+  };
+});
 
 export default function AboutPage() {
   return (
@@ -32,6 +38,7 @@ export default function AboutPage() {
       <PageHero
         title={"What We\nBuild On"}
         image="/images/about/About1.jpg"
+        mobileImage="/images/about/About1.jpg"
         alt="People meeting in a glass-roofed heritage atrium"
       />
       <IntroSection
@@ -42,7 +49,7 @@ export default function AboutPage() {
       </IntroSection>
       <OriginSection />
       <ApproachGrid />
-      <FeaturedProjects projects={featured} lead={projects[0]} />
+      <FeaturedProjects projects={featured} />
       <CallToAction />
     </>
   );

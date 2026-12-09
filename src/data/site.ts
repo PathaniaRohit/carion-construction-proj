@@ -11,13 +11,6 @@ export const nav = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
   { label: "Careers", href: "/careers" },
-  { label: "Contacts", href: "/contact" },
-];
-
-export const footerNav = [
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -7,6 +7,7 @@ export type HeroSlide = {
   city: string;
   year: string;
   image: string;
+  mobileImage?: string;
   alt: string;
   position: string;
 };
@@ -21,6 +22,7 @@ export const heroSlides: HeroSlide[] = [
     city: "Vancouver",
     year: "2020",
     image: "/images/hero.jpg",
+    mobileImage: "/images/hero.jpg",
     alt: "8X on the Park by Carion Construction",
     position: "object-[60%_center]",
   },
@@ -33,6 +35,7 @@ export const heroSlides: HeroSlide[] = [
     city: "Vancouver",
     year: "2018",
     image: "/images/vancouver-house-detail.jpg",
+    mobileImage: "/images/vancouver-house-detail.jpg",
     alt: "Vancouver House by Carion Construction",
     position: "object-center",
   },
@@ -45,6 +48,7 @@ export const heroSlides: HeroSlide[] = [
     city: "Vancouver",
     year: "2020",
     image: "/images/5050-joyce.jpg",
+    mobileImage: "/images/5050-joyce.jpg",
     alt: "5050 Joyce by Carion Construction",
     position: "object-center",
   },
