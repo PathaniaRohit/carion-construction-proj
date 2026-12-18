@@ -22,7 +22,7 @@ const services = [
 
 export default function ServiceGrid() {
   return (
-    <section id="expertise" aria-labelledby="expertise-title" className="relative overflow-hidden bg-ink text-paper">
+    <section id="expertise" data-header-dark aria-labelledby="expertise-title" className="relative overflow-hidden bg-ink text-paper">
       <ParallaxImage src="/images/expertise.jpg" />
       <div className="absolute inset-0 bg-black/25" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-75% to-ink" />

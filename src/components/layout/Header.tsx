@@ -22,12 +22,22 @@ export default function Header() {
   const [atFooter, setAtFooter] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [overDark, setOverDark] = useState(false);
   const light = solid && !open;
+  // Over [data-header-dark] sections the logo stays white (Dec 18 review)
+  const dark = light && overDark;
   // Pages without a dark hero start with ink text
-  const ink = light || (pathname === "/projects" && !open);
+  const ink = (light && !overDark) || (pathname === "/projects" && !open);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     setSolid(y > 120);
+    // Header's vertical middle (~50px) inside a dark section?
+    setOverDark(
+      [...document.querySelectorAll("[data-header-dark]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 50 && r.bottom >= 50;
+      }),
+    );
     // Slide away once the footer fills the lower half
     const footer = document.querySelector("footer");
     setAtFooter(!!footer && footer.getBoundingClientRect().top < innerHeight / 2);
@@ -57,7 +67,7 @@ export default function Header() {
         aria-label="Primary"
         // No bar on scroll: logo and buttons float, per Dec 7 review
         className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-colors duration-500 ease-out-expo ${
-          ink ? "text-ink" : ""
+          ink ? "text-ink" : dark ? "text-paper" : ""
         }`}
       >
         <Link
@@ -90,7 +100,7 @@ export default function Header() {
 
         <Button
           href="/contact#contact-form"
-          tone={ink ? "outlineInk" : "outline"}
+          tone={ink || dark ? "outlineInk" : "outline"}
           // Overlay has its own CTA
           className={`ml-auto max-lg:hidden ${open ? "invisible" : ""}`}
         >
@@ -110,7 +120,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               className={`flex h-10 items-center gap-2 border text-body whitespace-nowrap uppercase transition-colors duration-500 ${
-                light ? "border-ink bg-ink text-paper" : ink ? "border-ink" : "border-paper text-paper"
+                dark ? "border-ink bg-paper text-ink" : light ? "border-ink bg-ink text-paper" : ink ? "border-ink" : "border-paper text-paper"
               } ${open ? "px-5" : "px-4"}`}
             >
               <span

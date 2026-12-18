@@ -17,6 +17,7 @@ export default function HistorySection() {
   return (
     <section
       id="history"
+      data-header-dark
       aria-labelledby="history-title"
       className="bg-ink text-paper"
     >
