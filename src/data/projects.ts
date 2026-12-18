@@ -63,7 +63,7 @@ export const projects: Project[] = [
     category: "Residential / 30 storeys",
     image: "/images/5050-joyce.jpg",
     detail: "/images/5050-joyce-detail.jpg",
-    detailPosition: "object-[50%_88%]",
+    detailPosition: "object-[50%_92%]",
     meta: "Residential / Vancouver, BC / 2025",
     description:
       "Built beside Joyce-Collingwood Station, 5050 Joyce contains 256 homes in a 30-storey tower. Its balconies form a quilt-like pattern and trace the outline of Still Creek. Because few floors repeat, the formwork had to adjust as the building rose.",

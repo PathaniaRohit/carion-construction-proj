@@ -55,9 +55,10 @@ export default function Header() {
     >
       <nav
         aria-label="Primary"
-        className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-[background-color,color,padding,box-shadow] duration-500 ease-out-expo ${
-          light ? "bg-paper px-[25px] shadow-[0_12px_32px_-12px_rgb(0_15_20/0.25)]" : ""
-        } ${ink ? "text-ink" : ""}`}
+        // No bar on scroll: logo and buttons float, per Dec 7 review
+        className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-colors duration-500 ease-out-expo ${
+          ink ? "text-ink" : ""
+        }`}
       >
         <Link
           href="/"
