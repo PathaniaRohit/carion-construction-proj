@@ -24,21 +24,21 @@ export default function Header() {
   const pathname = usePathname();
   const [overDark, setOverDark] = useState(false);
   const light = solid && !open;
-  // Over [data-header-dark] sections the logo stays white (Dec 18 review)
+  // White over dark sections
   const dark = light && overDark;
-  // Pages without a dark hero start with ink text
+  // Light-hero pages start ink
   const ink = (light && !overDark) || (pathname === "/projects" && !open);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     setSolid(y > 120);
-    // Header's vertical middle (~50px) inside a dark section?
+    // Header middle over dark section?
     setOverDark(
       [...document.querySelectorAll("[data-header-dark]")].some((el) => {
         const r = el.getBoundingClientRect();
         return r.top <= 50 && r.bottom >= 50;
       }),
     );
-    // Slide away once the footer fills the lower half
+    // Hide once footer fills half
     const footer = document.querySelector("footer");
     setAtFooter(!!footer && footer.getBoundingClientRect().top < innerHeight / 2);
   });
@@ -53,7 +53,6 @@ export default function Header() {
 
   return (
     <header
-      // Links close menu, resume scroll
       onClick={(e) => {
         if (!(e.target as Element).closest("a")) return;
         lenis?.start();
@@ -65,7 +64,7 @@ export default function Header() {
     >
       <nav
         aria-label="Primary"
-        // No bar on scroll: logo and buttons float, per Dec 7 review
+        // Floating nav, per Dec 7
         className={`relative mx-auto flex h-20 max-w-[1380px] items-center justify-between transition-colors duration-500 ease-out-expo ${
           ink ? "text-ink" : dark ? "text-paper" : ""
         }`}
@@ -107,7 +106,7 @@ export default function Header() {
           Start a Project
         </Button>
 
-        {/* Desktop: Menu slides in by animating its column width instead of popping via display */}
+        {/* Menu slides via column width */}
         <div
           className={`grid transition-[grid-template-columns,margin,visibility] duration-500 ease-out-expo ${
             solid ? "grid-cols-[1fr] lg:ml-1.5" : "grid-cols-[1fr] lg:invisible lg:grid-cols-[0fr]"
@@ -144,7 +143,7 @@ export default function Header() {
             transition={{ duration: 0.7, ease }}
             className="fixed inset-0 -z-10 bg-ink"
           >
-            {/* Scroll area starts below the header so items never slide under the logo */}
+            {/* Scroll area starts below header */}
             <div
               data-lenis-prevent
               className="absolute inset-x-0 top-[100px] bottom-0 overflow-y-auto overscroll-contain px-5 lg:px-[30px]"

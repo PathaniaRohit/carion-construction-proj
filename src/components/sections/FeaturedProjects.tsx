@@ -11,10 +11,9 @@ import type { ProjectDetail } from "@/data/projectDetails";
 
 type Featured = ProjectDetail & { category: string };
 
-// Shrinking frames, lead card gets a caption
 const aspects = ["aspect-[590/410]", "aspect-[390/265]", "aspect-[370/180]"];
 
-// Grid lines from Approach, ending on each frame; x tracks the 1440 grid
+// Approach lines, ending on frames
 const lines = [
   ["left-[calc(100.1%+4.4px)] -bottom-[5px]"],
   ["left-[calc(48.24%+6.9px)] bottom-full", "left-[calc(96.32%+19.4px)] -bottom-[5px]"],
@@ -36,7 +35,6 @@ const caption = (p: Featured) => (
   </>
 );
 
-// In-out curve reads as one deliberate sweep
 const wipe = { duration: 1.2, ease: [0.76, 0, 0.24, 1] as const };
 
 export default function FeaturedProjects({ projects }: { projects: Featured[] }) {
@@ -62,7 +60,6 @@ export default function FeaturedProjects({ projects }: { projects: Featured[] })
                 <span key={line} aria-hidden className={`absolute -top-[100vh] hidden w-px bg-ink/10 lg:block ${line}`} />
               ))}
               <CropMarks />
-              {/* New photo wipes over the old one, frames staggered left to right */}
               <AnimatePresence initial={false}>
                 <motion.span
                   key={project.slug}
@@ -94,7 +91,7 @@ export default function FeaturedProjects({ projects }: { projects: Featured[] })
 
           return (
             <Reveal as="li" key={i} delay={i * 0.08} className={i === 0 ? "relative z-10" : undefined}>
-              {/* Mobile is a plain list of links; from md, side cards preview in the lead frame */}
+              {/* Mobile: plain list of links */}
               <Link
                 href={`/projects/${project.slug}`}
                 onClick={(e) => {
@@ -109,7 +106,7 @@ export default function FeaturedProjects({ projects }: { projects: Featured[] })
               {i > 0 && <div className="mt-[19px] md:hidden">{caption(project)}</div>}
 
               {i === 0 && (
-                // Vertical-only mask: captions never overlap, italic overhang stays visible
+                // Vertical mask keeps italic overhang
                 <div aria-live="polite" className="mt-[19px] grid [clip-path:inset(0_-1rem)]">
                   <AnimatePresence initial={false}>
                     <motion.div

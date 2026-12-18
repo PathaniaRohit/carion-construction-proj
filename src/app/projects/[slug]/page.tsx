@@ -10,7 +10,7 @@ import { projectDetails } from "@/data/projectDetails";
 const count = (n: number) => String(n).padStart(2, "0");
 const total = count(projectDetails.length);
 
-// Every slug is prerendered; the whole page depends on it
+// All slugs are prerendered
 export const instant = false;
 
 export function generateStaticParams() {

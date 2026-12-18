@@ -17,7 +17,7 @@ import type { ProjectDetail } from "@/data/projectDetails";
 
 const count = (n: number) => String(n).padStart(2, "0");
 
-// Keyframes kept stable so motion only replays them when an image becomes the top layer.
+// Stable keyframes avoid replays
 const reveal = { clipPath: ["inset(100% 0 0 0)", "inset(0% 0 0 0)"] };
 
 const swap = {
@@ -27,7 +27,7 @@ const swap = {
     opacity: 1,
     transition: { duration: 0.9, delay: 0.1, ease },
   },
-  // Quick exit so the outgoing number is gone before the next one is solid (no double-exposure).
+  // Fast exit avoids double-exposure
   exit: { y: "-35%", opacity: 0, transition: { duration: 0.35, ease } },
 };
 
@@ -35,7 +35,6 @@ type Props = {
   projects: ProjectDetail[];
 };
 
-// Names dim near the viewport edges (bottom hints at more, top clears the header); the selected one stays solid
 function EdgeFade({
   active,
   children,
@@ -62,11 +61,11 @@ function EdgeFade({
 
 export default function ProjectIndex({ projects }: Props) {
   const [active, setActive] = useState(0);
-  // Paint order of the stacked images; last = top.
+  // Paint order, last on top
   const [stack, setStack] = useState(() => projects.map((_, i) => i).reverse());
   const raise = (i: number) =>
     setStack((s) => (s.at(-1) === i ? s : [...s.filter((x) => x !== i), i]));
-  // Images only wipe in once decoded; a hover that beats the download waits for it.
+  // Wipe in only once decoded
   const ready = useRef(new Set<number>());
   const wanted = useRef(0);
   const activate = (i: number) => {
@@ -117,7 +116,7 @@ export default function ProjectIndex({ projects }: Props) {
         className="top-[120px] right-[28.47%] bottom-[60px] left-[29.86%]"
       />
 
-      {/* No column gap: the image crop marks land on the 2nd and 5th grid lines */}
+      {/* No gap: marks hit gridlines */}
       <div className="relative grid gap-10 lg:grid-cols-[405fr_590fr_385fr] lg:gap-0">
         <nav aria-label="Project list">
           <h1 id="projects-title" className="sr-only">
@@ -166,10 +165,10 @@ export default function ProjectIndex({ projects }: Props) {
           className="relative mt-[72px] hidden aspect-[590/400] self-start lg:sticky lg:top-[130px] lg:block"
         >
           <CropMarks />
-          {/* Sticky isolates blending, so the overhang gets a plain ink copy under the photo */}
+          {/* Ink copy: sticky isolates blending */}
           {counter("text-ink")}
           <span className="absolute inset-0 isolate overflow-hidden">
-            {/* All images stay mounted and decoded; hovering only re-stacks and wipes the new one in on top. */}
+            {/* All images stay mounted */}
             {projects.map((item, i) => (
               <motion.span
                 key={item.slug}
@@ -185,7 +184,7 @@ export default function ProjectIndex({ projects }: Props) {
                   fill
                   sizes="590px"
                   loading="eager"
-                  // Decode up front; hidden layers otherwise decode on first reveal and hitch.
+                  // Decode early to avoid hitching
                   onLoad={(e) =>
                     e.currentTarget
                       .decode()

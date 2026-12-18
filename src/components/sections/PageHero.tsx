@@ -39,7 +39,7 @@ export default function PageHero({ title, image, mobileImage, alt, meta }: Props
         as="h1"
         delay={0.2}
         y={40}
-        // Always above the fold: play on load, not on scroll (one-line mobile titles never fired)
+        // Play on load, not scroll
         whileInView={undefined}
         animate={{ opacity: 1, y: 0 }}
         className="absolute bottom-[50px] left-5 max-w-[710px] pr-5 text-hero whitespace-pre-line text-paper lg:left-[max(30px,calc((100%_-_1440px)/2_+_30px))]"

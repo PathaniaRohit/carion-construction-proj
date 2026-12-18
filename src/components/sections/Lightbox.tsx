@@ -48,7 +48,7 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
     };
   }, [open, lenis]);
 
-  // Keep the active thumbnail in view when the strip overflows (mobile)
+  // Keep active thumbnail in view
   useEffect(() => {
     document.querySelector("[data-thumbs] [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [index]);
@@ -78,9 +78,7 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
           transition={{ duration: 0.7, ease }}
           className="fixed inset-0 z-50 bg-ink text-paper"
         >
-          {/* Top bar mirrors the site header */}
           <div className="absolute inset-x-0 top-0 z-20 mx-auto flex h-[90px] max-w-[1440px] items-center justify-between gap-5 px-5 pt-2.5 lg:px-[30px]">
-            {/* Long names truncate so the counter and Close keep their size */}
             <p className="min-w-0 truncate text-body text-paper/60 uppercase max-md:flex-1">{title}</p>
             <p aria-live="polite" className="shrink-0 font-mono text-body whitespace-nowrap tabular-nums">
               {pad(index + 1)}
@@ -96,7 +94,6 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
             </button>
           </div>
 
-          {/* Stage */}
           <div className="absolute inset-x-5 top-[100px] bottom-[110px] overflow-hidden md:inset-x-[100px] md:bottom-[120px]">
             <AnimatePresence initial={false} custom={dir} mode="popLayout">
               <motion.div
@@ -117,7 +114,6 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
               </motion.div>
             </AnimatePresence>
 
-            {/* Desktop: click either half to move, with the site's cursor circle */}
             <button type="button" onClick={() => go(-1)} aria-label="Previous image" className="absolute inset-y-0 left-0 hidden w-1/2 cursor-none md:block">
               <CursorLabel>(Prev)</CursorLabel>
             </button>
@@ -126,7 +122,6 @@ export default function Lightbox({ title, images, index, onIndex, onClose }: Pro
             </button>
           </div>
 
-          {/* Thumbnails */}
           <div data-thumbs className="absolute inset-x-0 bottom-[30px] flex justify-center-safe gap-2.5 overflow-x-auto px-5 [scrollbar-width:none]">
             {images.map((image, i) => (
               <button

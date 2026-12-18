@@ -9,7 +9,6 @@ type Props = {
   className?: string;
 };
 
-// Words fill from faint to full ink as the block scrolls through the viewport.
 export default function ScrollRevealText({ children, id, className }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });

@@ -45,7 +45,7 @@
     color: var(--color-paper);
   }
 
-  /* iOS zooms into fields under 16px */
+  /* iOS zooms below 16px */
   @supports (-webkit-touch-callout: none) {
     input,
     select,
@@ -74,7 +74,6 @@
   }
 }
 
-/* lenis */
 html.lenis,
 html.lenis body {
   height: auto;

@@ -1,7 +1,6 @@
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 
-// Staggered across the 1440 grid on desktop
 const steps = [
   {
     title: "Plan Early",
@@ -25,7 +24,7 @@ const steps = [
   },
 ];
 
-// Grid x, drop and overhang in design px; the right four run on into Featured
+// Grid x, drop, overhang (px)
 const lines = [
   { left: "15.97%", top: 0, bottom: -39 },
   { left: "29.86%", top: 0, bottom: -68 },

@@ -43,7 +43,6 @@ const rule = "absolute inset-x-0 h-px bg-ink/10";
 const arrow =
   "flex size-[50px] items-center justify-center transition-colors duration-500";
 
-// Two off-screen slots each side
 const offsets = [-2, -1, 0, 1, 2];
 
 function Chevron({ className = "" }: { className?: string }) {

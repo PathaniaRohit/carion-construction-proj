@@ -11,7 +11,7 @@ import Lightbox from "./Lightbox";
 
 const CANVAS = 1440;
 const percent = (value: number, total: number) => `${(value / total) * 100}%`;
-// Lines under the facts table start lower, left to right (design px)
+// Line start drops (design px)
 const SLOPE = [0, 0, 0, 134, 196, 268];
 
 type Props = {
@@ -36,7 +36,7 @@ export default function ProjectGallery({ project }: Props) {
         </Reveal>
 
         {project.gallery.map((image, i) => {
-          // Crop marks sit on the box edge, the photo 10px inside
+          // Photo sits 10px inside marks
           const w = image.w - 20;
           const h = image.h - 20;
           const box = {

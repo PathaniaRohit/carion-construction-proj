@@ -1,6 +1,6 @@
 export type GalleryImage = {
   src: string;
-  /** Box on the 1440px desktop canvas, crop marks included */
+  /** Box on 1440px canvas */
   x: number;
   y: number;
   w: number;

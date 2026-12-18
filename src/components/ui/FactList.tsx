@@ -1,6 +1,5 @@
 type Props = {
   facts: [label: string, value: React.ReactNode][];
-  /** Value pushed to the right edge instead of a fixed column */
   spread?: boolean;
   className?: string;
 };

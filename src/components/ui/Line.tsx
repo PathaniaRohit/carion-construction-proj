@@ -16,7 +16,6 @@ const styles = {
   up: "w-px origin-bottom bg-linear-to-t",
 };
 
-// Fades out away from its origin
 export default function Line({ to, className = "from-ink/10", delay = 0 }: Props) {
   const axis = to === "left" || to === "right" ? "scaleX" : "scaleY";
 

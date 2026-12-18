@@ -14,7 +14,7 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Profile URLs still to come from Carion
+// Profile URLs pending from Carion
 export const social = [
   { label: "Instagram", href: "" },
   { label: "Facebook", href: "" },

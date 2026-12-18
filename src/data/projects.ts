@@ -7,7 +7,7 @@ export type Project = {
   category: string;
   image: string;
   detail: string;
-  /** Tailwind object-position for the quick-view crop */
+  /** Quick-view crop object-position */
   detailPosition?: string;
   meta: string;
   award?: string;

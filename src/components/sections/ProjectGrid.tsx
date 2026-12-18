@@ -9,7 +9,7 @@ import type { Project } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import QuickView from "./QuickView";
 
-// Desktop positions, % of a 1390×2570 canvas
+// % of 1390×2570 canvas
 const layout = [
   { place: "lg:left-[0.72%] lg:top-0 lg:w-[42.45%]", aspect: "aspect-[590/790]" },
   { place: "lg:left-[58.27%] lg:top-[5.06%] lg:w-[41.01%]", aspect: "aspect-[570/430]" },

@@ -22,7 +22,6 @@ const facts: [string, string][] = [
   ["Recognition", "2019 VRCA Silver Award · Vancouver House"],
 ];
 
-// All 15 in list order; richer caption data where the index has it
 const featured = projectDetails.map((detail) => {
   const listed = projects.find((p) => p.slug === detail.slug);
   return {

@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 const spring = { stiffness: 300, damping: 30, mass: 0.6 };
-const HALF = 75; // half the 150px circle
+const HALF = 75;
 
-// Circle label that follows the cursor while it is over the parent element (desktop only)
 export default function CursorLabel({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);

@@ -2,7 +2,7 @@ import Image, { getImageProps } from "next/image";
 
 type Props = {
   src: string;
-  /** Optional art-directed image shown below the lg breakpoint (1024px). */
+  /** Image below lg breakpoint */
   mobileSrc?: string;
   alt?: string;
   priority?: boolean;

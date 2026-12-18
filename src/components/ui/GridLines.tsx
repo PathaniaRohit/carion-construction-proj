@@ -1,11 +1,9 @@
 type Props = {
   count?: number;
   className?: string;
-  /** Per-line px drop from the top, for staggered starts */
   starts?: number[];
 };
 
-// Faint vertical guides of the 200px column grid
 export default function GridLines({ count = 6, className = "", starts = [] }: Props) {
   return (
     <div aria-hidden className={`pointer-events-none absolute hidden justify-between lg:flex ${className}`}>
