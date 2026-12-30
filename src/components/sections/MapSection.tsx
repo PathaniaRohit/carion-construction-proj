@@ -9,7 +9,7 @@ export default function MapSection() {
     <section aria-label="Head office map" className="mx-auto max-w-[1440px] px-5 pt-24 pb-[60px] lg:px-[37px]">
       <Reveal
         as="figure"
-        className="aspect-square sm:aspect-[1366/540]"
+        className="relative aspect-square [container-type:size] sm:aspect-[1366/540]"
       >
         <iframe
           src={embed}
@@ -18,6 +18,10 @@ export default function MapSection() {
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
           className="size-full grayscale"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 left-2 h-[34px] w-[130px] backdrop-brightness-70 backdrop-contrast-250 [@container(width>=400px)_and_(height>=300px)]:h-36 [@container(width>=400px)_and_(height>=300px)]:w-[min(252px,calc(60%-12px))] [@container(height<341px)]:max-h-32"
         />
       </Reveal>
     </section>
